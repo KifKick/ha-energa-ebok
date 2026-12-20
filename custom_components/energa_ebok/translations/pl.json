@@ -1,0 +1,315 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energa Obrót eBOK",
+        "description": "Dane logowania do ENERGA24 (https://24.energa.pl), serwisu Energa Obrót. To inne konto niż Mój Licznik (Energa-Operator), chociaż e-mail może być ten sam.",
+        "data": {
+          "username": "E-mail",
+          "password": "Hasło"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Hasło nie działa",
+        "description": "ENERGA24 odrzuciło hasło konta {username}. Podaj aktualne hasło.",
+        "data": {
+          "password": "Hasło"
+        }
+      },
+      "reconfigure": {
+        "title": "Zmiana hasła",
+        "description": "Nowe hasło do ENERGA24 dla {username}. Encje i historia zostają.",
+        "data": {
+          "password": "Hasło"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nieprawidłowy e-mail lub hasło (albo portal wymaga akcji po zalogowaniu w przeglądarce)",
+      "cannot_connect": "Nie można połączyć się z ENERGA24",
+      "no_accounts": "Na tym koncie nie ma żadnego profilu rozliczeniowego",
+      "unknown": "Nieoczekiwany błąd"
+    },
+    "abort": {
+      "already_configured": "To konto jest już skonfigurowane; hasło zostało zaktualizowane",
+      "reauth_successful": "Ponowne uwierzytelnienie powiodło się",
+      "reconfigure_successful": "Hasło zostało zaktualizowane",
+      "wrong_account": "Te dane logowania należą do innego konta"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {
+        "name": "Do zapłaty",
+        "state_attributes": {
+          "account_number": {
+            "name": "Numer konta rozliczeniowego"
+          },
+          "client_number": {
+            "name": "Numer klienta"
+          },
+          "bank_account": {
+            "name": "Rachunek do wpłat"
+          },
+          "payment_processing": {
+            "name": "Płatność w toku"
+          }
+        }
+      },
+      "due_date": {
+        "name": "Termin płatności",
+        "state_attributes": {
+          "amount": {
+            "name": "Kwota"
+          },
+          "invoice": {
+            "name": "Faktura"
+          },
+          "total": {
+            "name": "Razem do zapłaty"
+          }
+        }
+      },
+      "overdue": {
+        "name": "Zaległości",
+        "state_attributes": {
+          "since": {
+            "name": "Od"
+          }
+        }
+      },
+      "awaiting_booking": {
+        "name": "Czeka na zaksięgowanie",
+        "state_attributes": {
+          "invoices": {
+            "name": "Faktury"
+          },
+          "pending_online_payments": {
+            "name": "Płatności online w toku"
+          }
+        }
+      },
+      "last_invoice": {
+        "name": "Ostatnia faktura",
+        "state_attributes": {
+          "number": {
+            "name": "Numer"
+          },
+          "title": {
+            "name": "Rodzaj dokumentu"
+          },
+          "issue_date": {
+            "name": "Data wystawienia"
+          },
+          "due_date": {
+            "name": "Termin płatności"
+          },
+          "amount": {
+            "name": "Kwota"
+          },
+          "to_pay": {
+            "name": "Do zapłaty"
+          },
+          "status": {
+            "name": "Status"
+          },
+          "payment_dates": {
+            "name": "Daty wpłat"
+          },
+          "consumption": {
+            "name": "Zużycie"
+          },
+          "period_start": {
+            "name": "Początek okresu"
+          },
+          "period_end": {
+            "name": "Koniec okresu"
+          },
+          "invoices": {
+            "name": "Faktury"
+          }
+        }
+      },
+      "last_payment": {
+        "name": "Ostatnia wpłata",
+        "state_attributes": {
+          "date": {
+            "name": "Data"
+          },
+          "type": {
+            "name": "Rodzaj"
+          },
+          "payments": {
+            "name": "Wpłaty"
+          }
+        }
+      },
+      "unread_messages": {
+        "name": "Nieprzeczytane wiadomości",
+        "unit_of_measurement": "wiad.",
+        "state_attributes": {
+          "total": {
+            "name": "Wszystkie"
+          }
+        }
+      },
+      "invoice_consumption": {
+        "name": "Zużycie z faktury",
+        "state_attributes": {
+          "invoice": {
+            "name": "Faktura"
+          },
+          "period_start": {
+            "name": "Początek okresu"
+          },
+          "period_end": {
+            "name": "Koniec okresu"
+          },
+          "zones": {
+            "name": "Strefy"
+          },
+          "days": {
+            "name": "Dni"
+          },
+          "daily_average": {
+            "name": "Średnio dziennie"
+          },
+          "history": {
+            "name": "Historia"
+          }
+        }
+      },
+      "invoice_price": {
+        "name": "Cena z faktury",
+        "state_attributes": {
+          "invoice": {
+            "name": "Faktura"
+          },
+          "invoices": {
+            "name": "Liczba faktur"
+          },
+          "period_start": {
+            "name": "Początek okresu"
+          },
+          "period_end": {
+            "name": "Koniec okresu"
+          },
+          "amount": {
+            "name": "Kwota brutto"
+          },
+          "net_amount": {
+            "name": "Kwota netto"
+          },
+          "consumption": {
+            "name": "Zużycie"
+          },
+          "net_price": {
+            "name": "Cena netto"
+          }
+        }
+      },
+      "average_price": {
+        "name": "Średnia cena 12 miesięcy",
+        "state_attributes": {
+          "invoice": {
+            "name": "Faktura"
+          },
+          "invoices": {
+            "name": "Liczba faktur"
+          },
+          "period_start": {
+            "name": "Początek okresu"
+          },
+          "period_end": {
+            "name": "Koniec okresu"
+          },
+          "amount": {
+            "name": "Kwota brutto"
+          },
+          "net_amount": {
+            "name": "Kwota netto"
+          },
+          "consumption": {
+            "name": "Zużycie"
+          },
+          "net_price": {
+            "name": "Cena netto"
+          }
+        }
+      },
+      "agreement": {
+        "name": "Umowa",
+        "state_attributes": {
+          "ppe": {
+            "name": "PPE"
+          },
+          "meter_number": {
+            "name": "Numer licznika"
+          },
+          "address": {
+            "name": "Adres"
+          },
+          "tariff": {
+            "name": "Taryfa"
+          },
+          "agreement_number": {
+            "name": "Numer umowy"
+          },
+          "agreement_type": {
+            "name": "Rodzaj umowy"
+          },
+          "agreement_sign_date": {
+            "name": "Data zawarcia"
+          },
+          "contracted_capacity": {
+            "name": "Moc umowna"
+          },
+          "settlement_period": {
+            "name": "Okres rozliczeniowy"
+          },
+          "meter_type": {
+            "name": "Typ licznika"
+          },
+          "meter_phase": {
+            "name": "Fazy"
+          },
+          "invoice_type": {
+            "name": "Forma faktury"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "overdue": {
+        "name": "Zaległa płatność",
+        "state_attributes": {
+          "invoices": {
+            "name": "Faktury"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "invoices": {
+        "name": "Faktury"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje",
+        "data": {
+          "update_interval": "Interwał odświeżania",
+          "calendar": "Kalendarz",
+          "show_paid": "Pokazuj opłacone faktury"
+        },
+        "data_description": {
+          "update_interval": "Faktury przychodzą raz w miesiącu lub rzadziej, więc odświeżanie co godzinę w zupełności wystarcza. Umowy i rachunek do wpłat są pobierane co 6 godzin.",
+          "calendar": "Wydarzenia całodniowe w terminach płatności faktur, z kwotą, okresem i zużyciem. Wyłączenie usuwa encję kalendarza.",
+          "show_paid": "Opłacone faktury (z ostatnich 3 lat) zostają w kalendarzu z tytułem „… opłacona”. Przypomnienia filtrujące po „do zapłaty” je pomijają."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please update to the latest release first and search the [existing issues](https://github.com/KifKick/ha-energa-ebok/issues?q=is%3Aissue).
+        **Do not paste your e-mail, password, tokens, account, client or PPE numbers.** Replace them with `xxx`.
+
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      description: "*Settings → Devices & services → Energa Obrót eBOK*, or the Marketplace page."
+      placeholder: "0.1.5"
+    validations:
+      required: true
+
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      description: "*Settings → About*."
+      placeholder: "2026.12.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sign-in / re-authentication
+        - Balance, invoices, payments (sensors)
+        - Consumption and price from invoices
+        - Calendar
+        - Linking with Mój Licznik (energa_mobile / energa_my_meter)
+        - Options / other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: What ENERGA24 shows in the browser helps a lot.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Enable debug logging (*Settings → Devices & services → Energa Obrót eBOK → ⋮ → Enable debug logging*), reproduce, then disable it and paste the relevant part.
+      render: text

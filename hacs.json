@@ -1,0 +1,8 @@
+{
+  "name": "Energa Obrót eBOK (ENERGA24)",
+  "country": ["PL"],
+  "homeassistant": "2025.10.0",
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "energa_ebok.zip"
+}

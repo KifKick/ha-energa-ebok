@@ -1,0 +1,18 @@
+{
+  "domain": "energa_ebok",
+  "name": "Energa Obrót eBOK (ENERGA24)",
+  "after_dependencies": [
+    "energa_mobile",
+    "energa_my_meter"
+  ],
+  "codeowners": [
+    "@KifKick"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/KifKick/ha-energa-ebok",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/KifKick/ha-energa-ebok/issues",
+  "requirements": [],
+  "version": "0.1.5"
+}

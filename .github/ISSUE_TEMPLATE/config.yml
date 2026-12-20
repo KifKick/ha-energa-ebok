@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: README
+    url: https://github.com/KifKick/ha-energa-ebok#readme
+    about: Sign-in, options, entities and linking with Mój Licznik.

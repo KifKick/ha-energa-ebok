@@ -1,0 +1,315 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energa Obrót eBOK",
+        "description": "Your ENERGA24 login (https://24.energa.pl), the Energa Obrót customer portal. This is a different account than Mój Licznik (Energa-Operator), even if the e-mail is the same.",
+        "data": {
+          "username": "E-mail",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Password rejected",
+        "description": "ENERGA24 rejected the password of {username}. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change password",
+        "description": "New ENERGA24 password for {username}. Entities and history stay.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid e-mail or password (or the portal requires an action after signing in with a browser)",
+      "cannot_connect": "Cannot connect to ENERGA24",
+      "no_accounts": "This login has no billing account",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This account is already configured; the password was updated",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "The password was updated",
+      "wrong_account": "This login belongs to a different account"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {
+        "name": "Balance",
+        "state_attributes": {
+          "account_number": {
+            "name": "Account number"
+          },
+          "client_number": {
+            "name": "Customer number"
+          },
+          "bank_account": {
+            "name": "Bank account"
+          },
+          "payment_processing": {
+            "name": "Payment processing"
+          }
+        }
+      },
+      "due_date": {
+        "name": "Due date",
+        "state_attributes": {
+          "amount": {
+            "name": "Amount"
+          },
+          "invoice": {
+            "name": "Invoice"
+          },
+          "total": {
+            "name": "Total to pay"
+          }
+        }
+      },
+      "overdue": {
+        "name": "Overdue",
+        "state_attributes": {
+          "since": {
+            "name": "Since"
+          }
+        }
+      },
+      "awaiting_booking": {
+        "name": "Awaiting booking",
+        "state_attributes": {
+          "invoices": {
+            "name": "Invoices"
+          },
+          "pending_online_payments": {
+            "name": "Pending online payments"
+          }
+        }
+      },
+      "last_invoice": {
+        "name": "Last invoice",
+        "state_attributes": {
+          "number": {
+            "name": "Number"
+          },
+          "title": {
+            "name": "Document type"
+          },
+          "issue_date": {
+            "name": "Issue date"
+          },
+          "due_date": {
+            "name": "Due date"
+          },
+          "amount": {
+            "name": "Amount"
+          },
+          "to_pay": {
+            "name": "To pay"
+          },
+          "status": {
+            "name": "Status"
+          },
+          "payment_dates": {
+            "name": "Payment dates"
+          },
+          "consumption": {
+            "name": "Consumption"
+          },
+          "period_start": {
+            "name": "Period start"
+          },
+          "period_end": {
+            "name": "Period end"
+          },
+          "invoices": {
+            "name": "Invoices"
+          }
+        }
+      },
+      "last_payment": {
+        "name": "Last payment",
+        "state_attributes": {
+          "date": {
+            "name": "Date"
+          },
+          "type": {
+            "name": "Type"
+          },
+          "payments": {
+            "name": "Payments"
+          }
+        }
+      },
+      "unread_messages": {
+        "name": "Unread messages",
+        "unit_of_measurement": "messages",
+        "state_attributes": {
+          "total": {
+            "name": "Total"
+          }
+        }
+      },
+      "invoice_consumption": {
+        "name": "Invoiced consumption",
+        "state_attributes": {
+          "invoice": {
+            "name": "Invoice"
+          },
+          "period_start": {
+            "name": "Period start"
+          },
+          "period_end": {
+            "name": "Period end"
+          },
+          "zones": {
+            "name": "Zones"
+          },
+          "days": {
+            "name": "Days"
+          },
+          "daily_average": {
+            "name": "Daily average"
+          },
+          "history": {
+            "name": "History"
+          }
+        }
+      },
+      "invoice_price": {
+        "name": "Invoiced price",
+        "state_attributes": {
+          "invoice": {
+            "name": "Invoice"
+          },
+          "invoices": {
+            "name": "Invoices"
+          },
+          "period_start": {
+            "name": "Period start"
+          },
+          "period_end": {
+            "name": "Period end"
+          },
+          "amount": {
+            "name": "Gross amount"
+          },
+          "net_amount": {
+            "name": "Net amount"
+          },
+          "consumption": {
+            "name": "Consumption"
+          },
+          "net_price": {
+            "name": "Net price"
+          }
+        }
+      },
+      "average_price": {
+        "name": "12-month average price",
+        "state_attributes": {
+          "invoice": {
+            "name": "Invoice"
+          },
+          "invoices": {
+            "name": "Invoices"
+          },
+          "period_start": {
+            "name": "Period start"
+          },
+          "period_end": {
+            "name": "Period end"
+          },
+          "amount": {
+            "name": "Gross amount"
+          },
+          "net_amount": {
+            "name": "Net amount"
+          },
+          "consumption": {
+            "name": "Consumption"
+          },
+          "net_price": {
+            "name": "Net price"
+          }
+        }
+      },
+      "agreement": {
+        "name": "Agreement",
+        "state_attributes": {
+          "ppe": {
+            "name": "PPE"
+          },
+          "meter_number": {
+            "name": "Meter number"
+          },
+          "address": {
+            "name": "Address"
+          },
+          "tariff": {
+            "name": "Tariff"
+          },
+          "agreement_number": {
+            "name": "Agreement number"
+          },
+          "agreement_type": {
+            "name": "Agreement type"
+          },
+          "agreement_sign_date": {
+            "name": "Signed on"
+          },
+          "contracted_capacity": {
+            "name": "Contracted capacity"
+          },
+          "settlement_period": {
+            "name": "Billing period"
+          },
+          "meter_type": {
+            "name": "Meter type"
+          },
+          "meter_phase": {
+            "name": "Phases"
+          },
+          "invoice_type": {
+            "name": "Invoice form"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "overdue": {
+        "name": "Overdue payment",
+        "state_attributes": {
+          "invoices": {
+            "name": "Invoices"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "invoices": {
+        "name": "Invoices"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "update_interval": "Update interval",
+          "calendar": "Calendar",
+          "show_paid": "Show paid invoices"
+        },
+        "data_description": {
+          "update_interval": "Invoices come monthly or less often, so hourly updates are plenty. Agreements and the bank account are fetched every 6 hours.",
+          "calendar": "All-day events on invoice due dates with amount, period and consumption. Switching it off removes the calendar entity.",
+          "show_paid": "Paid invoices (last 3 years) stay in the calendar titled \"... opłacona\". Reminders filtering on \"do zapłaty\" skip them."
+        }
+      }
+    }
+  }
+}
