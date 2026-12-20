@@ -25,7 +25,7 @@ from homeassistant.helpers.selector import (
 import voluptuous as vol
 
 from . import create_client
-from .api import EnergaAuthError, EnergaError
+from .api import BASE_URL, EnergaAuthError, EnergaError
 from .const import (
     CONF_CALENDAR,
     CONF_SHOW_PAID,
@@ -99,6 +99,7 @@ class EnergaConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input),
             errors=errors,
+            description_placeholders={"portal_url": BASE_URL},
         )
 
     async def async_step_reauth(

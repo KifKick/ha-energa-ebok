@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Energa Obrót eBOK",
-        "description": "Your ENERGA24 login (https://24.energa.pl), the Energa Obrót customer portal. This is a different account than Mój Licznik (Energa-Operator), even if the e-mail is the same.",
+        "description": "Your ENERGA24 login ({portal_url}), the Energa Obrót customer portal. This is a different account than Mój Licznik (Energa-Operator), even if the e-mail is the same.",
         "data": {
           "username": "E-mail",
           "password": "Password"
