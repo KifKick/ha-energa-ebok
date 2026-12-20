@@ -9,6 +9,7 @@ Uzupełnia integracje Mój Licznik, które czytają licznik u dystrybutora
 zapłacić. Obsługiwane:
 
 - [Energa My Meter API (Mój Licznik API)](https://github.com/ergo5/hass-energa-my-meter-api) (`energa_mobile`),
+- [Energa My Meter API – net-metering/net-billing](https://github.com/lkusinski/hass-energa-my-meter-api-net) (fork powyższej, też `energa_mobile`),
 - [Mój licznik - Energa Operator](https://github.com/thedeemling/hass-energa-my-meter) (`energa_my_meter`).
 
 Urządzenie licznika jest wyszukiwane po numerze PPE (nie zmienia się przy

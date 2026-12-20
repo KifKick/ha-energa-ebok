@@ -25,6 +25,13 @@ def test_replaced_meter_still_matches_by_ppe():
     assert meter_match("energa_mobile", {("energa_mobile", "99999999")}, (f"PPE: {PPE}",), PPE_ENTRY) == 1
 
 
+def test_energa_mobile_net_fork_by_meter_number():
+    # lkusinski/hass-energa-my-meter-api-net: same device, but its binary sensors
+    # set the model to "Licznik zdalnego odczytu", so the PPE may be gone
+    labels = ("Licznik zdalnego odczytu", f"Energa {METER}")
+    assert meter_match("energa_mobile", {("energa_mobile", METER)}, labels, PPE_ENTRY) == 2
+
+
 def test_meter_number_only():
     assert meter_match("energa_mobile", {("energa_mobile", METER)}, (None,), PPE_ENTRY) == 2
 
