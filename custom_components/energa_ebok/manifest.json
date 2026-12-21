@@ -5,6 +5,9 @@
     "energa_mobile",
     "energa_my_meter"
   ],
+  "categories": [
+    "energy"
+  ],
   "codeowners": [
     "@KifKick"
   ],
