@@ -71,20 +71,13 @@ def meter_match(
 def meter_devices(hass: HomeAssistant, ppe: EnergaPpe) -> list[dr.DeviceEntry]:
     """Devices of Mój Licznik integrations for the metering point, best first."""
     found: list[tuple[int, int, dr.DeviceEntry]] = []
-    for device in dr.async_get(hass).devices.values():
-        domains = {
-            entry.domain
-            for entry_id in device.config_entries
-            if (entry := hass.config_entries.async_get_entry(entry_id)) is not None
-        }
-        for order, domain in enumerate(METER_DOMAINS):
-            if domain in domains and (
-                rank := meter_match(
-                    domain, device.identifiers, (device.model, device.name), ppe
-                )
-            ) is not None:
-                found.append((rank, order, device))
-                break
+    registry = dr.async_get(hass)
+    for order, domain in enumerate(METER_DOMAINS):
+        for entry in hass.config_entries.async_entries(domain):
+            for device in dr.async_entries_for_config_entry(registry, entry.entry_id):
+                rank = meter_match(domain, device.identifiers, (device.model, device.name), ppe)
+                if rank is not None:
+                    found.append((rank, order, device))
     return [device for *_, device in sorted(found, key=lambda f: f[:2])]
 
 
