@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
+from custom_components.energa_ebok import entity
 from custom_components.energa_ebok.api import EnergaAddress, EnergaPpe
 from custom_components.energa_ebok.const import DOMAIN
 from custom_components.energa_ebok.entity import account_device, meter_match, object_id
@@ -49,3 +52,24 @@ def test_account_device_carries_meter_identifiers():
 
 def test_object_id():
     assert object_id("100", "do_zaplaty") == "energa_obrot_100_do_zaplaty"
+
+
+def test_meter_devices_best_match_first(monkeypatch):
+    def device(domain, ident, model=None):
+        return SimpleNamespace(identifiers={(domain, ident)}, model=model, name=None)
+
+    by_number = device("energa_mobile", METER)
+    by_model = device("energa_mobile", "99999999", f"PPE: {PPE}")
+    by_ppe = device("energa_my_meter", PPE)
+    unrelated = device("energa_mobile", "1")
+    devices = {"energa_mobile": [by_number, unrelated, by_model], "energa_my_meter": [by_ppe]}
+    hass = SimpleNamespace(
+        config_entries=SimpleNamespace(
+            async_entries=lambda domain: [SimpleNamespace(entry_id=domain)]
+        )
+    )
+    monkeypatch.setattr(entity.dr, "async_get", lambda _hass: None)
+    monkeypatch.setattr(
+        entity.dr, "async_entries_for_config_entry", lambda _registry, entry_id: devices[entry_id]
+    )
+    assert entity.meter_devices(hass, PPE_ENTRY) == [by_ppe, by_model, by_number]
